@@ -1,0 +1,2 @@
+# Only Windows needs an extra package. On Linux and macOS this file installs nothing.
+pycaw; sys_platform == "win32"

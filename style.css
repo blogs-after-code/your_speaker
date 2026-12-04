@@ -1,0 +1,211 @@
+/* Plus Jakarta Sans: one clean, friendly font for everything. To try another font,
+   change the @font-face below and the --font line in :root. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --bin-width: clamp(81px, 19vw, 139px);
+  --inset: clamp(12px, 4vw, 36px);
+  --bg: #eef2f6;
+  --dot: #bcc7d2;
+  --ink: #1c2733;
+  --text: #3d4a57;
+  --key: #fff;
+  --edge: #b9c4cf;
+  --accent: #1864ab;
+  --on-accent: #fff;
+  --link: #1864ab;
+  --error: #962d23;
+  --outline: #1e1e1e;
+  color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+  --bg: #13171d;
+  --dot: #2b333d;
+  --ink: #eef2f6;
+  --text: #a9b4bf;
+  --key: #242b34;
+  --edge: #3b4654;
+  --accent: #4dabf7;
+  --on-accent: #0b1a2b;
+  --link: #74c0fc;
+  --error: #ff8787;
+  --outline: #d5dbe1;
+  color-scheme: dark;
+}
+
+/* Dotted canvas across the whole page */
+html {
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 15px/1.5 var(--font);
+}
+
+header {
+  position: fixed;
+  top: var(--inset);
+  left: var(--inset);
+  right: calc(var(--inset) + 185px);
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 800 clamp(1.2rem, 5vw, 2.3rem)/40px var(--font);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 700 1.15rem/1.3 var(--font);
+}
+
+footer {
+  position: fixed;
+  left: var(--inset);
+  right: calc(var(--bin-width) + var(--inset) + 12px);
+  bottom: var(--inset);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+footer p { margin: 0; max-width: 48ch; }
+
+/* Theme control, top right: heading + keycap + instruction, like Controls */
+#theme-box {
+  position: fixed;
+  z-index: 3;
+  top: var(--inset);
+  right: var(--inset);
+  pointer-events: none;
+}
+
+/* Keycaps */
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--key);
+  box-shadow: 0 3px 0 var(--edge);
+  color: var(--ink);
+  font: 700 1rem/1 var(--font);
+  transition: transform .08s, box-shadow .08s, border-color .15s;
+}
+
+button:hover kbd { border-color: var(--accent); }
+
+kbd.on,
+button:active kbd {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--edge);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+  padding: 0 0 3px;
+  list-style: none;
+}
+
+.shortcuts li { display: inline-flex; }
+
+/* Each keycap + label is a button: click it to do what the key does. */
+.shortcuts button,
+#theme {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+button { position: fixed; padding: 0; border: 0; background: transparent; }
+button img, button svg { display: block; width: 100%; height: auto; pointer-events: none; }
+
+#bin {
+  z-index: 1;
+  right: var(--inset);
+  bottom: clamp(12px, 5vh, 36px);
+  width: var(--bin-width);
+  cursor: pointer;
+}
+
+#bin.target img { filter: drop-shadow(0 0 5px #e99020); }
+:root[data-mode="dark"] #bin img { filter: invert(1) hue-rotate(180deg); }
+:root[data-mode="dark"] #bin.target img { filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 5px #e99020); }
+
+#speaker {
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: clamp(89px, 25vw, 188px);
+  aspect-ratio: 462.64453125 / 504.09765625;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  --top: #2b8a3e;
+  --middle: #205332;
+  --centre: #b2f2bb;
+  --body: #69db7c;
+  --lettering: #102d19;
+}
+
+#speaker.parked { z-index: 0; width: clamp(70px, 16vw, 118px); }
+#speaker.dragging { cursor: grabbing; }
+#speaker[data-theme="blue"] { --top: #1864ab; --middle: #1c3d5a; --centre: #a5d8ff; --body: #4dabf7; --lettering: #0b2540; }
+#speaker[data-theme="red"] { --top: #c92a2a; --middle: #2b2b2b; --centre: #ff8787; --body: #e03131; --lettering: #ffffff; }
+#speaker path[fill="#343a40"], #speaker path[fill="#a5d8ff"] { fill: var(--top); }
+#speaker path[fill="#495057"] { fill: var(--middle); }
+#speaker path[fill="#212529"] { fill: var(--centre); }
+#speaker path[fill="#adb5bd"] { fill: var(--body); }
+#speaker text { fill: var(--lettering); }
+#speaker text:first-of-type { font-family: var(--font); font-weight: 800; }
+#speaker [stroke="#1e1e1e"] { stroke: var(--outline); }
+
+#error { margin-top: 4px; color: var(--error); }
+#error:empty { display: none; }
